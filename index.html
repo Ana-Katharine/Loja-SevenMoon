@@ -1,91 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Aqui você encontrará acessórios lindos que vão agregar ao seu estilo Army"/>
-    <title>SevenMoon</title>
-    <!--FONTE PARAGRAFO-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
-    <!--FONTE TITULO-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Moirai+One&display=swap" rel="stylesheet">
-    <!--LINK PARA O CSS-->
+    <title>Acessórios BTS e Army | SevenMoon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Moirai+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./css/default.css" />
 </head>
-
 <body>
-    <!--TITULO DA PAGINA / CONTAINER CABECALHO-->
+    <div id="faixa-promo">💜 Monte seu kit Army: pergunte no WhatsApp sobre as condições especiais!</div>
     <header id="cabecalho">
         <div class="conteiner">
-            <nav id="menu" class="col-sm-12 col-lg-8">
+            <nav id="menu">
                 <ul>
-                    <li><a href="./index.html">Home</a></li>
-                    <li><a href="#">Quem Somos</a></li>
-                    <li><a href="#">Produtos</a></li>
+                    <li><a href="./index.html" class="ativo">Home</a></li>
+                    <li><a href="./quem-somos.html">Quem Somos</a></li>
+                    <li><a href="./produtos.html">Produtos</a></li>
                     <li><a href="./contato.html">Contato</a></li>
-                </ul> 
-                
-           <!-- <div id="logo"> 
-                <img src="/SevenMoon/imagens/Fundo.png" alt="Logo" height="1300px" width="100%" /> 
-            </div>  -->
-        </div> 
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!--LISTA DE PRODUTOS / CONTAINER PRINCIPAL-->
     <main id="principal">
         <div class="conteiner">
             <h1>SevenMoon</h1>
-            <p>Venha conhecer nosso universo Purple</p> 
+            <p>Venha conhecer nosso universo Purple 💜</p>
+            <a class="botao-destaque" href="./produtos.html">Ver produtos</a>
 
-            <section>
-                <ul id="lista-produtos">
-                    <li>
-                        <div class="produto">
-                            <img src="./imagens/Pulseira Whalien.png" height="300px" width="250px" alt="Pulseira Whalien - Tamanho regulavel" />
-                            <h3>Pulseira Whalien 52</h3>
-                            <p class="preco">R$ 52,00</p>
-                            <a class="botao" href="https://api.whatsapp.com/send?phone=5511973706003&text=Ol%C3%A1!%20como%20posso%20te%20ajudar?" target="_blank">WhatsApp</a> 
-                        </div> 
-                    </li>
-                    <li>
-                        <div class="produto">
-                            <img src="./imagens/colar Amry.png" height="300px" width="250px alt="Colar Army - tamanho regulavel" />
-                            <h3>Colar Army</h3>
-                            <p class="preco">R$ 70,00</p>
-                            <a class="botao" href="https://api.whatsapp.com/send?phone=5511973706003&text=Ol%C3%A1!%20como%20posso%20te%20ajudar?" target="_blank">WhatsApp</a>
-                        </div>    
-                    </li>
-                    <li>
-                        <div class="produto">
-                            <img src="./imagens/Capinha de celular - Borahae.png" height="300px" width="250px alt="Capinha de Celular - Somente para Samsung"  />
-                            <h3>Capinha Borahae</h3>
-                            <p class="preco">R$ 30,00</p>
-                            <a class="botao" href="https://api.whatsapp.com/send?phone=5511973706003&text=Ol%C3%A1!%20como%20posso%20te%20ajudar?" target="_blank">WhatsApp</a>
-                        </div>    
-                    </li>
-                </ul>
-            </section>  
-        </div>  
-    </main>
-    <div class="divisoria"></div>
-<div id="quem-somos" class="row">
-    <div class="conteiner02">
-        <div>
-            <img src="imagens/Quem somos.png" alt="Imagem em desenho de uma das idealizadores da loja" />
+            <div class="tiles">
+                <a class="tile" href="./produtos.html"><span class="logo-troca"><img class="bts" src="./imagens/logo-bts.png" alt="Logo BTS" /><img class="army" src="./imagens/logo-army.png" alt="Logo Army" /></span><h3>Produtos</h3><p>Pulseiras, colares e capinhas</p></a>
+                <a class="tile" href="./quem-somos.html"><img src="./imagens/Quem somos.png" alt="" /><h3>Quem Somos</h3><p>Conheça a história da loja</p></a>
+                <a class="tile" href="./contato.html"><span class="emoji">💬</span><h3>Contato</h3><p>Tire dúvidas ou faça sugestões</p></a>
+            </div>
+            <section id="banner-kit">
+            <h2>Kit Army</h2>
+            <p>Leve o colar e a pulseira juntos e fale com a gente para saber as condições especiais.</p>
+            <a class="botao-destaque" href="https://api.whatsapp.com/send?phone=5511973706003&text=Ol%C3%A1!%20Quero%20saber%20do%20Kit%20Army" target="_blank">Quero o kit</a>
+            </section>
         </div>
-    <div id="texto">
-        <h2>Bem-vindo à SevenMoon</h2>
-            <p>Somos uma loja especializada em acessórios inspirados pelo BTS e pelo universo roxo que simboliza o grupo!</p>
-            <p>Ao entrar na loja, você será imediatamente envolvido por uma atmosfera vibrante e cheia de energia.</p>
-            <p>A loja oferece uma ampla gama de acessórios meticulosamente selecionados.</p>
-            <p>Nos orgulhamos em ter produtos autênticos e de alta qualidade para que os fãs possam demonstrar seu amor pelo grupo de maneira genuína.</p>
-        <a class="btn btn-lg" href="#">Saiba mais</a>
-    </div>   
-</div>
+    </main>
+
+    <footer id="rodape">
+        <div class="conteiner">
+            <p class="direitos">© 2026 SevenMoon · Feito com 💜 para Army</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,226 +1,394 @@
+/* ===== SevenMoon: tema noturno roxo (Army) ===== */
+:root {
+    --noite: #141c38;
+    --meia-noite: #1f1747;
+    --roxo: #8b3dca;
+    --roxo-vivo: #b062f0;
+    --lilas: #e4d3ff;
+    --card: rgba(255, 255, 255, 0.06);
+    --borda: rgba(176, 98, 240, 0.35);
+}
+
 * {
     margin: 0;
     padding: 0;
-    font-size: 30px;
-    font-family:'Times New Roman', Times, serif;
+    box-sizing: border-box;
     list-style-type: none;
     text-decoration: none;
 }
 
-#cabecalho {
-    width: 100%;
-    height: 120px;
-    background-image: url(/SevenMoon/imagens/Home.png);
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--lilas);
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 0%, #2c2068 0%, transparent 45%),
+                linear-gradient(var(--noite), var(--meia-noite) 60%, #35205f);
     background-attachment: fixed;
 }
 
-.conteiner02 {
-    display: flex;
-}
+.conteiner { width: min(1150px, 92%); margin: 0 auto; }
 
-body {
-    background-image: linear-gradient(#192C4B, #283052, #483170);
+/* ===== Menu ===== */
+#cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(20, 28, 56, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borda);
 }
 
 #menu ul {
-    display: flex;;
+    display: flex;
     justify-content: center;
-    padding-top: 48px;
-}
-
-#menu ul li {
-    padding-left: 48px;
+    gap: 36px;
+    padding: 18px 0;
 }
 
 #menu ul li a {
-    color: #ffffff;
-    height: 50px;
+    color: #fff;
+    font-size: 17px;
     padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
 }
+
+#menu ul li a:hover { color: var(--roxo-vivo); border-color: var(--roxo-vivo); }
+
+/* ===== Topo / destaque ===== */
+#principal { padding: 70px 0 40px; text-align: center; }
 
 #principal h1 {
-    color: #8b3dca;
-    font-size: 190px;
     font-family: 'Moirai One', cursive;
-    margin-left: 1em;
+    font-weight: normal;
+    font-size: clamp(56px, 14vw, 170px);
+    line-height: 1.1;
+    color: var(--roxo);
+    text-shadow: 0 0 18px rgba(176, 98, 240, 0.8), 0 0 60px rgba(139, 61, 202, 0.6);
 }
 
-#contato h1 {
-    color: #944ca0;
-    font-size: 50px;
-    font-family: 'Moirai One', cursive;
-    margin-left: 6em;
-    margin-top: 1em;
-}
-
-#principal p {
-    margin-top: 5px;
-    margin-bottom: 50px;
-    text-align: center;
-    color: #834ca0;
-    font-size: 40px;
+#principal > .conteiner > p {
     font-family: 'Caveat', cursive;
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--roxo-vivo);
+    margin: 4px 0 28px;
+}
+
+.botao-destaque {
+    display: inline-block;
+    padding: 14px 38px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--roxo), var(--roxo-vivo));
+    box-shadow: 0 0 24px rgba(176, 98, 240, 0.55);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.botao-destaque:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(176, 98, 240, 0.9); }
+
+/* ===== Produtos ===== */
+.titulo-secao {
+    font-family: 'Moirai One', cursive;
+    font-weight: normal;
+    font-size: 34px;
+    color: #fff;
+    text-align: center;
+    margin: 70px 0 30px;
 }
 
 #lista-produtos {
-    display: flex;
-    margin: auto;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
 }
+
+.produto {
+    position: relative;
+    height: 100%;
+    padding: 22px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.produto:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(176, 98, 240, 0.4); }
 
 .produto img {
     width: 100%;
+    height: 300px;
+    object-fit: contain;
 }
 
-.produto { 
-    padding: 20px;
-    text-align: center;
-    -webkit-box-shadow: 0px 0px 20px 5px rgba(9, 8, 8, 0.04);
-    -moz-box-shadow: 0px 0px 20px 5px rgba(0, 0, 0, 0.04);
-     box-shadow: 0px 0px 20px 5px rgba(0,0,0,0.04);
-}
-
-
-.produto a {
-    margin-top: 10px;
-}
-
-#produtos h2 {
-    font-family: 'Merriweather', serif;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    font-size: 10px;
-    color: #490d39;
+.selo {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 3px 12px;
+    font-size: 14px;
+    border-radius: 999px;
+    background: var(--roxo);
+    color: #fff;
 }
 
 .produto h3 {
-    font-family: 'Merriweather', serif;
-    font-size: 38px;
-    margin-top: 30px;
-    color: #000000;
+    font-size: 24px;
+    color: #fff;
+    margin-top: 14px;
 }
 
 .preco {
-    font-size: 40rem;
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: var(--roxo-vivo);
 }
 
 .botao {
-    display: flex;
-    justify-content: center;
-    margin: auto;
-    margin-top: 20px;
-    width: calc(100% - 30px);
-    background-color: #BA67C8;
-    color: white;
-    padding: 15px;
+    display: block;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    background: #25a05a;
+    transition: background .2s, transform .2s;
 }
 
-.botao:hover {
-    color: #edf1ec;
-    text-decoration: none;
-    background-color: #390f44;
-    transition: background-color 1s;
+.botao:hover { background: #1e8349; transform: scale(1.03); }
+
+/* ===== Quem somos ===== */
+.divisoria {
+    margin-top: 90px;
+    height: 1px;
+    box-shadow: 0 0 12px rgba(204, 172, 206, 0.65);
 }
 
+#quem-somos { padding: 70px 0; }
 
-#quem-somos {
+.conteiner02 {
+    width: min(1100px, 92%);
+    margin: 0 auto;
     display: flex;
-    margin: auto;
+    align-items: center;
+    gap: 50px;
 }
 
 #quem-somos img {
-    display: flex;
-    margin: auto;
-    width: 80%;
-    margin-top: 150px;
-    padding-bottom: 100px;
+    width: 320px;
+    max-width: 100%;
+    border-radius: 28px;
+    border: 2px solid var(--borda);
+    box-shadow: 0 0 40px rgba(176, 98, 240, 0.4);
 }
 
 #texto h2 {
-    margin-bottom: 100px;
-    font-family: 'Merriweather', serif;
-    margin-top: 100px;
-    margin-bottom: 30px;
-    font-size: 50px;
+    font-family: 'Moirai One', cursive;
+    font-weight: normal;
+    font-size: 38px;
+    color: #fff;
+    margin-bottom: 18px;
 }
 
-#texto {
-    position: relative;
+#texto p { margin-bottom: 10px; max-width: 62ch; }
+
+#quem-somos a.btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 28px;
+    border: 2px solid var(--roxo-vivo);
+    border-radius: 999px;
+    color: #fff;
+    transition: background .2s;
 }
 
-#quem-somos a, #contato input[type="submit"] {
-    font-family: 'Merriweather', serif;
-    margin-top: 20px;
-    border: 20%;
-}
+#quem-somos a.btn:hover { background: var(--roxo); }
 
+/* ===== Rodapé ===== */
 #rodape {
-    margin-top: 10px;
-    padding-top: 20px;
-    padding-bottom: 30px;
-    background-image: url(/SevenMoon/imagens/Fundo.png);
-    background-attachment: fixed;
+    margin-top: 20px;
+    padding: 30px 0;
+    background: rgba(10, 8, 30, 0.7);
+    border-top: 1px solid var(--borda);
+    color: var(--lilas);
 }
 
-#rodape h2 {
-    font-family: 'Merriweather', serif;
-    margin-bottom: 20px;
-    font-size: 40px;
-    color: #e8dded;
-}
+#rodape h2 { font-size: 22px; color: #fff; margin-bottom: 10px; }
+#rodape li, #rodape p { color: var(--lilas); line-height: 1.75em; font-size: 16px; }
+#rodape a { color: var(--lilas); }
+#rodape a:hover { color: var(--roxo-vivo); }
+#rodape .btn-outline-secondary { color: #fff; background: var(--roxo); border-color: var(--roxo); }
 
-#rodape li, #rodape p {
-    color: #e7ddec;;
-    line-height: 1.75em;
-    display: flex;
-}
+.direitos { text-align: center; font-size: 14px; padding-top: 18px; }
 
-#rodape a {
-    color: #F1E1F4;
-}
-
-#rodape button {
-    color: #ffffff;
-    padding-left: 2rem;
-    background-color: #bd48d1;
+/* ===== Página de contato (Bootstrap) ===== */
+#contato h1 {
+    font-family: 'Moirai One', cursive;
+    font-weight: normal;
+    font-size: 44px;
+    color: var(--roxo-vivo);
+    margin: 50px 0 10px;
+    text-align: center;
 }
 
 #contato form {
-    padding-top: 50px;
-    color: #100f10;
-}
-.divisoria {
-    margin-top: 100px;
-    height: 1px;
-    box-shadow: 0 0 12px rgba(204, 172, 206, 0.651);
+    padding: 30px;
+    margin-bottom: 50px;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
 }
 
-@media (max-width: 600px){
-    #menu ul{
-        display: block;
-    }
-    #menu{
-        /* margin:auto; */
-        text-align: center;
-    }
-    #menu ul li{
-        /* margin:auto; */
-        text-align: center;
-    }
+#contato label { color: #fff; }
+#contato .btn-primary { background: var(--roxo); border-color: var(--roxo); border-radius: 999px; padding: 8px 30px; }
+#contato .btn-primary:hover { background: var(--roxo-vivo); }
+#cabecalho #logo { display: none; }
+
+/* ===== Celular ===== */
+@media (max-width: 700px) {
+    #menu ul { gap: 18px; flex-wrap: wrap; }
+    #menu ul li a { font-size: 15px; }
+    .conteiner02 { flex-direction: column; text-align: center; }
+    #principal { padding-top: 40px; }
 }
 
+/* ===== Faixa de promoção ===== */
+#faixa-promo {
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, var(--roxo), var(--roxo-vivo), var(--roxo));
+}
 
+/* ===== Banner do kit ===== */
+#banner-kit {
+    margin: 70px auto 0;
+    padding: 40px 24px;
+    max-width: 800px;
+    text-align: center;
+    border: 1px dashed var(--roxo-vivo);
+    border-radius: 24px;
+    background: rgba(139, 61, 202, 0.18);
+}
 
+#banner-kit h2 {
+    font-family: 'Moirai One', cursive;
+    font-weight: normal;
+    font-size: 38px;
+    color: #fff;
+}
 
+#banner-kit p, #principal #banner-kit p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    color: var(--lilas);
+    margin: 8px 0 22px;
+}
 
+/* ===== Depoimentos ===== */
+#depoimentos { padding-bottom: 60px; }
 
+.grade-depoimentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
 
+.grade-depoimentos blockquote {
+    padding: 24px;
+    background: var(--card);
+    border-left: 4px solid var(--roxo-vivo);
+    border-radius: 0 18px 18px 0;
+}
 
+.grade-depoimentos cite {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    font-style: normal;
+    color: var(--roxo-vivo);
+}
 
+/* ===== Página de sucesso ===== */
+#sucesso { text-align: center; padding: 90px 0; }
+#sucesso h1 {
+    font-family: 'Moirai One', cursive;
+    font-weight: normal;
+    font-size: clamp(36px, 7vw, 64px);
+    color: var(--roxo-vivo);
+    text-shadow: 0 0 20px rgba(176, 98, 240, 0.7);
+}
+#sucesso p { margin: 14px auto 28px; max-width: 52ch; }
+#sucesso .botao-destaque { margin: 6px; }
 
+/* ===== Várias páginas ===== */
+#menu ul li a.ativo { color: var(--roxo-vivo); border-color: var(--roxo-vivo); }
 
+.titulo-secao { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 30px; }
 
+#principal h1.titulo-pagina { font-size: clamp(44px, 9vw, 90px); }
+#principal p.subtitulo { margin: 4px 0 10px; }
 
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px;
+    margin-top: 70px;
+}
 
+.tile {
+    display: block;
+    padding: 26px 20px;
+    color: var(--lilas);
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    transition: transform .25s, box-shadow .25s;
+}
 
+.tile:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(176, 98, 240, 0.45); }
+.tile img { height: 150px; max-width: 100%; object-fit: contain; border-radius: 16px; }
+.tile .emoji { display: block; height: 150px; font-size: 90px; line-height: 150px; }
+.tile h3 { color: #fff; font-size: 26px; margin-top: 12px; }
+#principal .tile p { font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--lilas); margin: 4px 0 0; }
 
+/* ===== Nova ilustração (já tem moldura própria) ===== */
+#quem-somos img { width: 380px; border: none; box-shadow: none; border-radius: 0; }
+.tile img[src*="Quem somos"] { border-radius: 0; }
+
+/* Brilho que acompanha o contorno arredondado da ilustração */
+#quem-somos img { filter: drop-shadow(0 0 22px rgba(176, 98, 240, 0.5)); }
+.tile img[src*="Quem somos"] { filter: drop-shadow(0 0 12px rgba(176, 98, 240, 0.5)); }
+
+/* ===== Cartão Produtos: logo BTS que vira ARMY ao passar o mouse ===== */
+.logo-troca { position: relative; display: block; width: 150px; height: 150px; margin: 0 auto; }
+.logo-troca img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    filter: drop-shadow(0 0 12px rgba(176, 98, 240, 0.6));
+    transition: opacity .35s, transform .35s;
+}
+.logo-troca .army { opacity: 0; transform: scale(0.9); }
+.tile:hover .logo-troca .bts, .tile:focus .logo-troca .bts { opacity: 0; transform: scale(1.1); }
+.tile:hover .logo-troca .army, .tile:focus .logo-troca .army { opacity: 1; transform: scale(1); }
+
+/* ===== Coleção Arirang ===== */
+.lista-produtos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+#arirang { margin-top: 70px; }
+#principal p.subtitulo-secao { font-family: 'Poppins', sans-serif; font-size: 17px; color: var(--lilas); margin: -14px 0 28px; }
+.selo.arirang { background: #c8102e; }
+#arirang .produto { border-color: rgba(200, 16, 46, 0.5); }
+#arirang .produto:hover { box-shadow: 0 0 30px rgba(200, 16, 46, 0.4); }
+#arirang .preco { font-family: 'Poppins', sans-serif; font-size: 18px; margin-top: 6px; }
