@@ -1,4 +1,4 @@
-SevenMoon - Loja de acessórios BTS e Army 💜
+[![Typing SVG](https://readme-typing-svg.herokuapp.com/?color=BA67C8&size=35&center=true&vCenter=true&width=1000&lines=SevenMoon+-+Loja+de+acessórios+BTS+e+Army💜)](https://git.io/typing-svg)
 <img width="710" height="478" alt="image" src="https://github.com/user-attachments/assets/ce6bc956-e23d-419a-be79-4fc5743708ca" />
 
 
